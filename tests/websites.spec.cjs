@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const sites = [
+  { name: 'RAU Studio', slug: 'rau-studio', url: 'https://rau-studio.pages.dev/' },
   { name: 'Artika Beauty Studio', slug: 'artika', url: 'https://artika-beauty-studio.pages.dev/' },
   { name: 'Praktik Dokter Hewan Sekip', slug: 'dokter-hewan-sekip', url: 'https://praktik-dokter-hewan-sekip-live.pages.dev/' },
   { name: 'CV Berlian', slug: 'cv-berlian', url: 'https://cv-berlian-demo.pages.dev/' },
