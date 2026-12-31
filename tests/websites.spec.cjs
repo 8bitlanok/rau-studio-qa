@@ -95,3 +95,11 @@ test('RAU Studio: mobile navigation opens and closes after selecting a section',
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(nav).not.toHaveClass(/is-open/);
 });
+
+test('RAU Studio: online store scope separates advanced integrations', async ({ page }) => {
+  await page.goto('https://rau-studio.pages.dev/', { waitUntil: 'domcontentloaded' });
+  const store = page.locator('#layanan .service-card').nth(3);
+  await expect(store).toContainText('Katalog produk dan alur pemesanan');
+  await expect(store).toContainText('Integrasi pembayaran online');
+  await expect(store).toContainText('dihitung terpisah');
+});
