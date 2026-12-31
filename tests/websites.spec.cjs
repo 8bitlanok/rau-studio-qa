@@ -30,7 +30,7 @@ for (const site of sites) {
     expect(pageErrors, 'Uncaught JavaScript errors were detected').toEqual([]);
   });
 
-  test(`${site.name}: images load and mobile layout has no horizontal overflow`, async ({ page }) => {
+  test(`${site.name}: images load and mobile layout has no horizontal overflow`, async ({ page }, testInfo) => {
     await page.goto(site.url, { waitUntil: 'domcontentloaded' });
     await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {});
 
