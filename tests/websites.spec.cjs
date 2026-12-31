@@ -67,3 +67,31 @@ for (const site of sites) {
     }
   });
 }
+
+
+test('RAU Studio: WhatsApp CTA points to the confirmed contact number', async ({ page }) => {
+  await page.goto('https://rau-studio.pages.dev/', { waitUntil: 'domcontentloaded' });
+  const contact = page.locator('a.whatsapp-contact');
+  await expect(contact).toHaveAttribute('href', /^https:\/\/wa\.me\/6285783785295/);
+});
+
+test('RAU Studio: portfolio clearly identifies concept and demo projects', async ({ page }) => {
+  await page.goto('https://rau-studio.pages.dev/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#portofolio .project')).toHaveCount(5);
+  await expect(page.locator('#portofolio')).toContainText('KONSEP / PREVIEW');
+  await expect(page.locator('#portofolio')).toContainText('DEMO KATALOG');
+  await expect(page.locator('#portofolio')).toContainText('DEMO SHOWROOM');
+});
+
+test('RAU Studio: mobile navigation opens and closes after selecting a section', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'Mobile navigation behavior is only checked in the mobile project.');
+  await page.goto('https://rau-studio.pages.dev/', { waitUntil: 'domcontentloaded' });
+  const menu = page.locator('.menu-toggle');
+  const nav = page.locator('.main-nav');
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await expect(nav).toHaveClass(/is-open/);
+  await nav.locator('a[href="#layanan"]').click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(nav).not.toHaveClass(/is-open/);
+});
