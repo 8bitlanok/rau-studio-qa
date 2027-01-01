@@ -26,6 +26,9 @@ for (const site of sites) {
     // Trigger scroll-reveal sections before taking a full-page screenshot.
     // Without this, off-screen sections intentionally remain opacity: 0.
     await page.evaluate(async () => {
+      // The site's smooth-scroll CSS can cancel rapid automated scroll steps.
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.body.style.scrollBehavior = 'auto';
       const maxScroll = document.documentElement.scrollHeight;
       const step = Math.max(250, Math.floor(window.innerHeight * 0.65));
       for (let y = 0; y < maxScroll; y += step) {
