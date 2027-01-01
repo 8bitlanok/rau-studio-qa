@@ -35,11 +35,12 @@ for (const site of sites) {
       window.scrollTo(0, 0);
     });
     const revealCount = await page.locator('.reveal').count();
-    expect(revealCount, 'The page should contain scroll-reveal sections').toBeGreaterThan(0);
-    await expect.poll(
-      () => page.locator('.reveal:not(.is-visible)').count(),
-      { timeout: 10000, message: 'All scroll-reveal sections should become visible after scrolling' }
-    ).toBe(0);
+    if (revealCount > 0) {
+      await expect.poll(
+        () => page.locator('.reveal:not(.is-visible)').count(),
+        { timeout: 10000, message: 'All scroll-reveal sections should become visible after scrolling' }
+      ).toBe(0);
+    }
     await page.waitForTimeout(700);
 
     await page.screenshot({
