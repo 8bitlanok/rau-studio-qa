@@ -22,6 +22,26 @@ for (const site of sites) {
     await expect(page).toHaveTitle(/.+/);
 
     await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {});
+
+    // Trigger scroll-reveal sections before taking a full-page screenshot.
+    // Without this, off-screen sections intentionally remain opacity: 0.
+    await page.evaluate(async () => {
+      const maxScroll = document.documentElement.scrollHeight;
+      const step = Math.max(250, Math.floor(window.innerHeight * 0.65));
+      for (let y = 0; y < maxScroll; y += step) {
+        window.scrollTo(0, y);
+        await new Promise(resolve => setTimeout(resolve, 90));
+      }
+      window.scrollTo(0, 0);
+    });
+    const revealCount = await page.locator('.reveal').count();
+    expect(revealCount, 'The page should contain scroll-reveal sections').toBeGreaterThan(0);
+    await expect.poll(
+      () => page.locator('.reveal:not(.is-visible)').count(),
+      { timeout: 10000, message: 'All scroll-reveal sections should become visible after scrolling' }
+    ).toBe(0);
+    await page.waitForTimeout(700);
+
     await page.screenshot({
       path: testInfo.outputPath(`${site.slug}-${testInfo.project.name}.png`),
       fullPage: true,
